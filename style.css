@@ -1,0 +1,581 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Variabel warna utama */
+:root {
+    --navy-1: #000066;
+    --navy-2: #00004d;
+    --navy-3: #000033;
+    --navy-4: #000019;
+    --text-light: #f5f5f5;
+    --text-dark: #121212;
+    --accent: #4dd0ff;
+}
+
+/* ================= LIGHT MODE ================= */
+@media (prefers-color-scheme: light) {
+    body, .stApp {
+        background: radial-gradient(circle at top left, #e3f2fd 0%, #ffffff 40%, #e8f0ff 100%);
+        color: var(--text-dark);
+    }
+
+    /* Header utama */
+    .main-header {
+        font-size: 2.4rem;
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        padding: 1.6rem;
+        background: linear-gradient(135deg, #1e88e5 0%, #1565c0 40%, var(--navy-1) 100%);
+        border-radius: 18px;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .section-header {
+        font-size: 1.9rem;
+        color: var(--navy-1);
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid rgba(0, 0, 102, 0.2);
+        text-shadow: none;
+    }
+
+    .subsection-header {
+        font-size: 1.35rem;
+        color: #0d47a1;
+        margin-top: 1.3rem;
+        margin-bottom: 0.8rem;
+        font-weight: 600;
+        padding-left: 12px;
+        border-left: 4px solid rgba(0, 0, 102, 0.25);
+        text-shadow: none;
+    }
+
+    /* Sidebar */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #e7ecff 0%, #c5d3ff 40%, #a8b9ff 100%);
+        color: var(--navy-4);
+        border-right: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: none;
+    }
+
+    .sidebar-title {
+        font-size: 1.5rem;
+        color: var(--navy-4);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 1.3rem;
+        padding: 0.9rem 0.5rem 1rem 0.5rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-shadow: none;
+    }
+
+    [data-testid="stSidebar"] [data-baseweb="radio"] {
+        width: 100%;
+    }
+
+    [data-testid="stSidebar"] [role="radiogroup"] {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-top: 0.2rem;
+    }
+
+    /* Metric card – light */
+    .metric-card {
+        background: #ffffff;
+        padding: 1.4rem;
+        border-radius: 14px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        transition: box-shadow 0.2s ease;
+        min-height: 150px;
+        justify-content: space-evenly;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .metric-card:hover {
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        transform: none;
+    }
+
+    .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--navy-1);
+        margin-bottom: 0.35rem;
+        letter-spacing: 0.02em;
+        text-shadow: none;
+        white-space: nowrap;
+    }
+
+    .metric-label {
+        font-size: 0.9rem;
+        color: #5f6368;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        text-shadow: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Card untuk chart dan tabel */
+    .chart-container,
+    .dataframe-container {
+        background: #ffffff;
+        padding: 1.5rem;
+        border-radius: 14px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1.6rem;
+    }
+
+    .chart-title {
+        font-size: 1.25rem;
+        color: #174ea6;
+        font-weight: 600;
+        margin-bottom: 1.1rem;
+        text-align: center;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        text-shadow: none;
+    }
+
+    .stButton > button {
+        background: linear-gradient(135deg, #1e88e5 0%, #1565c0 50%, var(--navy-1) 100%);
+        color: #ffffff;
+        border: none;
+        padding: 0.8rem 1.8rem;
+        border-radius: 999px;
+        font-weight: 650;
+        font-size: 1rem;
+        transition: background 0.18s ease-out, filter 0.18s ease-out;
+        width: 100%;
+        letter-spacing: 0.04em;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .stButton > button:hover {
+        filter: brightness(1.03);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .info-box {
+        background: #e3f2fd;
+        padding: 1.2rem 1.4rem;
+        border-radius: 12px;
+        border-left: 5px solid #1565c0;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(21, 101, 192, 0.2);
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .warning-box {
+        background: #fff8e1;
+        padding: 1.2rem 1.4rem;
+        border-radius: 12px;
+        border-left: 5px solid #ff9800;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 152, 0, 0.3);
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .success-box {
+        background: #e8f5e9;
+        padding: 1.2rem 1.4rem;
+        border-radius: 12px;
+        border-left: 5px solid #2e7d32;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(46, 125, 50, 0.3);
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .danger-box {
+        background: #ffebee;
+        padding: 1.2rem 1.4rem;
+        border-radius: 12px;
+        border-left: 5px solid #c62828;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(198, 40, 40, 0.3);
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    /* TAB AKTIF KHUSUS LIGHT MODE */
+    [data-testid="stSidebar"] [role="radiogroup"] > div[role="radio"][aria-checked="true"] > label {
+        background-color: #00004d;
+        border-color: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* ================= DARK MODE ================= */
+@media (prefers-color-scheme: dark) {
+    body, .stApp {
+        background: radial-gradient(circle at center, var(--navy-3) 0%, var(--navy-4) 60%, #000010 100%);
+        color: var(--text-light);
+    }
+
+    .main-header {
+        font-size: 2.4rem;
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 1.6rem;
+        background: linear-gradient(135deg, var(--navy-4) 0%, var(--navy-3) 40%, var(--navy-2) 80%);
+        border-radius: 20px;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .section-header {
+        font-size: 1.9rem;
+        color: #ffffff;
+        margin-top: 1.6rem;
+        margin-bottom: 1rem;
+        font-weight: 750;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid rgba(144, 202, 249, 0.5);
+        text-shadow: none;
+    }
+
+    .subsection-header {
+        font-size: 1.35rem;
+        color: #bbdefb;
+        margin-top: 1.3rem;
+        margin-bottom: 0.9rem;
+        font-weight: 600;
+        padding-left: 12px;
+        border-left: 4px solid rgba(144, 202, 249, 0.7);
+        text-shadow: none;
+    }
+
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, var(--navy-3) 0%, var(--navy-4) 70%, #000010 100%);
+        color: var(--text-light);
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: none;
+    }
+
+    .sidebar-title {
+        font-size: 1.5rem;
+        color: #e3f2fd;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 1.4rem;
+        padding: 1rem 0.5rem 1.1rem 0.5rem;
+        border-bottom: 1px solid rgba(144, 202, 249, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        text-shadow: none;
+    }
+
+    [data-testid="stSidebar"] [data-baseweb="radio"] {
+        width: 100%;
+    }
+
+    [data-testid="stSidebar"] [role="radiogroup"] {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* Metric card – dark */
+    .metric-card {
+        background: #02051a;
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(144, 202, 249, 0.35);
+        text-align: center;
+        box-shadow: none;
+        min-height: 150px;
+        justify-content: space-evenly;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #e3f2fd;
+        margin-bottom: 0.4rem;
+        text-shadow: none;
+        white-space: nowrap;
+    }
+
+    .metric-label {
+        font-size: 0.9rem;
+        color: #bbdefb;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        text-shadow: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .chart-container,
+    .dataframe-container {
+        background: #020721;
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(144, 202, 249, 0.35);
+        box-shadow: none;
+        margin-bottom: 1.6rem;
+    }
+
+    .chart-title {
+        font-size: 1.3rem;
+        color: #e3f2fd;
+        font-weight: 650;
+        margin-bottom: 1.1rem;
+        text-align: center;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid rgba(144, 202, 249, 0.5);
+        text-shadow: none;
+    }
+
+    .stButton > button {
+        background: linear-gradient(135deg, #1565c0 0%, #0d47a1 40%, var(--navy-1) 100%);
+        color: #ffffff;
+        border: 1px solid rgba(144, 202, 249, 0.8);
+        padding: 0.8rem 1.9rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: background 0.2s ease-out, filter 0.2s ease-out;
+        width: 100%;
+        letter-spacing: 0.05em;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .stButton > button:hover {
+        filter: brightness(1.05);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .info-box {
+        background: #08102a;
+        padding: 1.2rem 1.4rem;
+        border-radius: 14px;
+        border-left: 5px solid rgba(144, 202, 249, 0.9);
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(144, 202, 249, 0.5);
+        color: #e3f2fd;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .warning-box {
+        background: #4e2d00;
+        padding: 1.2rem 1.4rem;
+        border-radius: 14px;
+        border-left: 5px solid #ffcc80;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 204, 128, 0.9);
+        color: #fff3e0;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .success-box {
+        background: #0b2a13;
+        padding: 1.2rem 1.4rem;
+        border-radius: 14px;
+        border-left: 5px solid #a5d6a7;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(165, 214, 167, 0.9);
+        color: #e8f5e9;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    .danger-box {
+        background: #3b0d0d;
+        padding: 1.2rem 1.4rem;
+        border-radius: 14px;
+        border-left: 5px solid #ffcdd2;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 205, 210, 0.9);
+        color: #ffebee;
+        box-shadow: none;
+        text-shadow: none;
+    }
+
+    /* TAB AKTIF KHUSUS DARK MODE */
+    [data-testid="stSidebar"] [role="radiogroup"] > div[role="radio"][aria-checked="true"] > label {
+        background-color: var(--navy-2);
+        border-color: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+}
+
+/* Komponen umum */
+.stSelectbox, .stNumberInput {
+    margin-bottom: 1rem;
+}
+
+.stDataFrame {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(144, 164, 174, 0.8);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 144, 156, 1);
+}
+
+/* Spacing util */
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.p-1 { padding: 0.5rem; }
+.p-2 { padding: 1rem; }
+.p-3 { padding: 1.5rem; }
+
+/* ================= RESPONSIVE METRIC CARDS ================= */
+
+/* Angka tidak pecah dua baris (backup umum) */
+.metric-value {
+    white-space: nowrap;
+}
+
+/* Kolom metric wrap rapi saat layar kecil */
+[data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Minimal lebar tiap kolom metric (default layar besar) */
+[data-testid="column"] {
+    min-width: 220px;
+}
+
+/* Tablet/laptop kecil: 2 kolom seragam */
+@media (max-width: 900px) {
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        min-width: unset !important;
+        width: calc(50% - 0.5rem) !important;
+    }
+}
+
+/* Mobile: 1 kolom penuh */
+@media (max-width: 500px) {
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        width: 100% !important;
+    }
+}
+
+/* Layar sedang */
+@media (max-width: 1100px) {
+    .metric-card {
+        min-height: 130px;
+        margin-bottom: 1rem;
+    }
+    .metric-value {
+        font-size: 1.7rem;
+    }
+}
+
+/* Layar kecil */
+@media (max-width: 800px) {
+    .metric-value {
+        font-size: 1.4rem;
+    }
+    .metric-label {
+        font-size: 0.8rem;
+    }
+}
+
+/* ================= SIDEBAR TABS (BOTH MODES) ================== */
+
+/* Hilangkan bulatan radio bawaan */
+[data-testid="stSidebar"] [data-baseweb="radio"] input {
+    display: none;
+}
+
+/* Kadang bullet divisualkan sebagai child pertama */
+[data-testid="stSidebar"] [role="radio"] > div:first-child {
+    display: none !important;
+}
+
+/* Default tab: transparan, border tipis, tanpa shadow */
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] > label {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: transparent;
+    box-shadow: none;
+    color: inherit;
+    transition:
+        background-color 0.15s ease-out,
+        border-color 0.15s ease-out,
+        box-shadow 0.15s ease-out,
+        color 0.15s ease-out;
+}
+
+/* Hapus background level container agar label yang mengatur visual */
+[data-testid="stSidebar"] [role="radiogroup"] > div[role="radio"] {
+    background-color: transparent;
+    border-radius: 14px;
+    border: none;
+    box-shadow: none;
+}
+
+/* Tambahan: hover ringan untuk tab tidak aktif */
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] > label:hover {
+    border-color: rgba(0, 0, 0, 0.18);
+    background-color: rgba(0, 0, 0, 0.02);
+}
